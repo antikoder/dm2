@@ -143,9 +143,9 @@ namespace WindowsFormsApp.Forms
                 }
 
                 if (_sortBox.SelectedIndex == 1)
-                    data.Sort(delegate (Product a, Product b) { return a.Quantity - b.Quantity; });
+                    SortByQuantity(data, true);
                 else if (_sortBox.SelectedIndex == 2)
-                    data.Sort(delegate (Product a, Product b) { return b.Quantity - a.Quantity; });
+                    SortByQuantity(data, false);
             }
             else
             {
@@ -154,6 +154,28 @@ namespace WindowsFormsApp.Forms
             }
 
             BindGrid(data);
+        }
+
+        private void SortByQuantity(List<Product> list, bool ascending)
+        {
+            for (int i = 0; i < list.Count - 1; i++)
+            {
+                for (int j = 0; j < list.Count - 1 - i; j++)
+                {
+                    bool needSwap;
+                    if (ascending)
+                        needSwap = list[j].Quantity > list[j + 1].Quantity;
+                    else
+                        needSwap = list[j].Quantity < list[j + 1].Quantity;
+
+                    if (needSwap)
+                    {
+                        Product temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+            }
         }
 
         private void BindGrid(List<Product> list)
